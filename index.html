@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niruta Bhujel: AI portfolio</title>
+<meta name="claude:search" content="AI portfolio of Niruta Bhujel, an MSc Accounting and Finance student. A single page describing projects built with AI, such as a policy assistant, invoice extraction and a regression study.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9f8;--ink:#14302b;--mute:#52665f;--line:#b9cbc4;--accent:#1d6b55;--note:#fff1b8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10201c;--ink:#e6efeb;--mute:#a3b8b0;--line:#35504a;--accent:#7fd1b4;--note:#4a411a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10201c;--ink:#e6efeb;--mute:#a3b8b0;--line:#35504a;--accent:#7fd1b4;--note:#4a411a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Source Sans 3",system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:3rem 1.25rem}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,8vw,4rem)}
+h2{font-size:1.6rem;margin:3.5rem 0 0;padding-bottom:.6rem;border-bottom:3px double var(--ink)}
+h3{font-size:1.25rem}
+a{color:var(--accent)}
+article{display:grid;grid-template-columns:14rem 1fr;gap:.5rem 2rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+article p{margin:0 0 .6rem}
+.tool{color:var(--mute);font-size:.95rem;margin-top:.4rem}
+.todo{background:var(--note);padding:.4rem .7rem}
+@media(max-width:40rem){article{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Niruta Bhujel</h1>
+<p>I’m studying for an MSc in Business Administration in Accounting and Finance. These are projects I built working with AI.</p>
+
+<h2>Featured projects</h2>
+<article>
+<div><h3>Company Policy Assistant</h3><div class="tool">Python, Streamlit, Gemini, Slack</div></div>
+<div><p>An app that answers questions about company policies, comparing three approaches: fixed rules, a language model without a vector index, and a language model with one. It also runs as a Slack bot.</p>
+<p><a href="https://niruta-policy-assistant.streamlit.app" target="_blank" rel="noopener">Open the app</a> or <a href="https://github.com/Niruta-25/policy-assistant" target="_blank" rel="noopener">view the code</a></p>
+<p>On 19 test questions, both language model approaches found the correct policy for all 15 covered ones and declined the 4 uncovered ones. Rules-based search found the right policy for 63%. The vector index used about 190 tokens per question against 1,620, so we preferred it.</p>
+<p><strong>Where AI fell short:</strong> in one live test the vector version left out that unused vacation days may roll over. A correct source does not guarantee a complete answer.</p></div>
+</article>
+<article>
+<div><h3>Invoice data extraction</h3><div class="tool">Python, Gemini</div></div>
+<div><p>Turning 50 PDF invoices into structured data with four methods (plain code, a cheaper model, a stronger model and a refined hybrid), each checked against known correct values.</p>
+<p>I used only free access: Gemini Flash-Lite as the cheaper model, a stronger Flash model, and Flash-Lite with code rules as the refined method. Daily request limits were a practical constraint.</p>
+<p>Accuracy was 73.8% for plain code, 87.8% for Flash-Lite, 83.8% for Flash and 97.5% for the refined method.</p>
+<p><strong>Where AI fell short:</strong> both models copied printed totals that did not match the line items, and the stronger model did not score higher. Code that recomputes the amounts fixed most errors.</p></div>
+</article>
+<article>
+<div><h3>Do fancier annual reports mean higher profit?</h3><div class="tool">Python, Gemini, Excel</div></div>
+<div><p>I collected annual reports from companies listed in Copenhagen, had Gemini score their visual design from 1 to 5, and ran a regression of profit on that score.</p>
+<p>Across 114 companies there was no statistically significant relationship (p&nbsp;=&nbsp;0.55, R²&nbsp;=&nbsp;0.003).</p>
+<p>My download script retrieved 115 of the 146 companies’ reports, so I checked and fixed missing or faulty downloads by hand.</p></div>
+</article>
+
+<article>
+<div><h3>Does AI give context-specific advice?</h3><div class="tool">Gemini API, 290 calls</div></div>
+<div><p>We partly replicated the “trendslop” study of bias in AI strategy advice, then tested the idea in auditing. Four of seven strategy tensions showed a clear lean. Once audit cases gave relevant facts, all 120 answers matched the defensible option.</p>
+<p><strong>Where AI fell short:</strong> option order sometimes drove the answer. Choosing incremental innovation fell from 100% to 30% when the options were reversed.</p>
+<p>The test used one small model and cases we wrote ourselves, so it does not show good professional judgement.</p></div>
+</article>
+
+<h2>More projects</h2>
+<article>
+<div><h3>AI job interview simulator</h3></div>
+<div><p>Interview practice built two ways: as a website using a language model API, and as a local agent project.</p></div>
+</article>
+<article>
+<div><h3>Counting sheep and empty shelf spaces</h3></div>
+<div><p>Testing how well language models and specialised vision tools count objects in photos: sheep in an aerial image, and missing items on store shelves.</p>
+<p>For the sheep photo, I compared three approaches:</p>
+<p>A language model estimated roughly 4,000 (range 3,000 to 6,000) by extrapolating from density. A Python script detected sheep-sized bright spots and counted them by tile for spot checks. CountThings marked each detection and gave 2,993.</p>
+<p><strong>Where AI fell short:</strong> the language model did not count individual sheep, so its estimate would not hold up as audit evidence on its own.</p></div>
+</article>
+</main>
+</body>
+</html>
